@@ -1,0 +1,2 @@
+import {getExecution} from '../../lib/bolna.js';
+export default async function handler(req,res){if(req.method!=='GET')return res.status(405).json({error:'Use GET for this endpoint.',code:'METHOD_NOT_ALLOWED'});const id=req.query?.id;if(typeof id!=='string'||!id.trim()||id.length>200)return res.status(400).json({error:'Provide an execution id in the id query parameter.',code:'EXECUTION_ID_REQUIRED'});try{return res.status(200).json(await getExecution(id.trim()))}catch(e){return res.status(e.status||500).json({error:e.message,code:e.code||'BOLNA_ERROR'})}}

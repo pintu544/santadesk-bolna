@@ -1,0 +1,1 @@
+{"name":"santadesk","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test","start":"echo 'Serve public/ with a static server and run api/ on Vercel, or use vercel dev.'"}}

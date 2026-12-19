@@ -1,0 +1,46 @@
+# SantaDesk
+
+SantaDesk is a festive Hindi, Hinglish, and English gift helpline concept. Noel guides a caller through recipient, budget, interests, and delivery details, then suggests up to three items from a small illustrative catalogue. It is designed for last-minute gift decisions and for people who prefer a conversation over browsing a gift app.
+
+## Architecture
+
+- `public/`: responsive static UI and local conversation simulator.
+- `public/lib/gifts.js`: browser-safe catalogue, deterministic recommendations, budget parsing, and slot extraction; imported by the UI and tests.
+- `lib/bolna.js`: Bolna v2 payload, authenticated API client, and phone validation.
+- `api/`: Vercel serverless functions for agent provisioning, outbound calls, execution lookup, webhook acknowledgement, and health.
+- `test/`: Node built-in tests; no application runtime npm dependencies.
+
+The simulator state exists only in browser memory. It does not call a phone or save data. The webhook acknowledges each event and stores nothing. The catalogue is illustrative; there is no live inventory, checkout, or delivery check.
+
+## Bolna setup
+
+1. Configure `BOLNA_API_KEY` in the server environment. `BOLNA_AGENT_ID` is optional and supplies the default agent for outbound calls.
+2. Open the Bolna panel and select **Create Bolna agent**. The server registers a webhook URL from the request host and sends the SantaDesk Noel v2 configuration.
+3. Copy the returned `agent_id` into the call form (or set `BOLNA_AGENT_ID` on the server), then enter a destination phone number in E.164 format and a customer display name.
+4. Use the returned execution identifier with **Check execution**.
+
+The key is read only by server functions and is never returned to the browser. When it is unset, Bolna endpoints return HTTP 503 with code `BOLNA_KEY_MISSING`; the simulator remains local and usable.
+
+## Run and verify
+
+- `npm test` runs the tests with Node's built-in test runner.
+- For local static viewing, serve `public/` with any static file server. Bolna API routes require the Vercel Node runtime; use `vercel dev` with environment variables configured to exercise them locally.
+- `npm start` prints the same local development hint.
+- Deploy by importing the repository into Vercel and setting the server environment variables. `vercel.json` enables clean URLs.
+
+## API
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `/api/bolna/create-agent` | Create a Bolna agent with a host-derived webhook URL. |
+| POST | `/api/bolna/call` | Place an outbound call with `{phone, customerName, agentId?}`. |
+| GET | `/api/bolna/execution?id=...` | Fetch an execution by ID. |
+| POST | `/api/bolna/webhook` | Validate and acknowledge a Bolna event without persistence. |
+| GET | `/api/health` | Return `{ok, bolnaConfigured}` only. |
+
+Copy `.env.example` to `.env.local` for local Vercel development, then fill the server-only values. Never put the Bolna key in frontend code.
+
+## Demo
+
+- Live app: https://santadesk-bolna.vercel.app
+- Demo video (90 seconds, narrated with captions): https://santadesk-bolna.vercel.app/demo.mp4

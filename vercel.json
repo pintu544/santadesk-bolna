@@ -1,0 +1,1 @@
+{"cleanUrls":true,"rewrites":[{"destination":"/public/index.html","source":"/"},{"destination":"/public/styles.css","source":"/styles.css"},{"destination":"/public/app.js","source":"/app.js"},{"destination":"/public/lib/:path*","source":"/lib/:path*"},{"destination":"/public/demo.mp4","source":"/demo.mp4"}]}

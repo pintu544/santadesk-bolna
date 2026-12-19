@@ -1,0 +1,1 @@
+export default async function handler(req,res){if(req.method!=='GET')return res.status(405).json({error:'Use GET for this endpoint.',code:'METHOD_NOT_ALLOWED'});return res.status(200).json({ok:true,bolnaConfigured:Boolean(process.env.BOLNA_API_KEY)})}
