@@ -14,6 +14,8 @@ The simulator state exists only in browser memory. It does not call a phone or s
 
 ## Bolna setup
 
+Live status (19 Dec 2026): `BOLNA_API_KEY` is configured on Vercel (Production + Preview), `/api/health` returns `bolnaConfigured:true`, and agent `923df2c8-bf33-4976-8d72-a694f36df682` was created via the app API (Deepgram nova-3 Hindi, Sarvam bulbul:v3 Priya). No phone call has been placed yet.
+
 1. Configure `BOLNA_API_KEY` in the server environment. `BOLNA_AGENT_ID` is optional and supplies the default agent for outbound calls.
 2. Open the Bolna panel and select **Create Bolna agent**. The server registers a webhook URL from the request host and sends the SantaDesk Noel v2 configuration.
 3. Copy the returned `agent_id` into the call form (or set `BOLNA_AGENT_ID` on the server), then enter a destination phone number in E.164 format and a customer display name.
